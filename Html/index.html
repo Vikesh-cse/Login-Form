@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Form</title>
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login-container">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <div class="input-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter username">
+        <div id="userError" class="error"></div>
+      </div>
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter password">
+        <div id="passError" class="error"></div>
+      </div>
+      <button type="submit" class="login-btn">Login</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("loginForm");
+    const username = document.getElementById("username");
+    const password = document.getElementById("password");
+    const userError = document.getElementById("userError");
+    const passError = document.getElementById("passError");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault(); 
+      let valid = true;
+
+      userError.textContent = "";
+      passError.textContent = "";
+
+      if (username.value.trim() === "") {
+        userError.textContent = "Username is required";
+        valid = false;
+      }
+
+      if (password.value.trim() === "") {
+        passError.textContent = "Password is required";
+        valid = false;
+      } else if (password.value.length < 6) {
+        passError.textContent = "Password must be at least 6 characters";
+        valid = false;
+      }
+
+      if (valid) {
+        alert("Login successful!");
+        
+      }
+    });
+  </script>
+</body>
+</html>
